@@ -395,8 +395,8 @@ server <- function(input, output, session) {
                     rownames(ref_df) = NULL
                 } else {
                     records = grep("PubMed", refs, value = TRUE)
-                    diseases = grep("Disease", refs, value = TRUE)
-                    comments = grep("Comments", refs, value = TRUE)
+                    diseases = grep("^Disease", refs, value = TRUE)
+                    comments = grep("^Comments", refs, value = TRUE)
                     pmid = unname(sapply(records, function(x) {
                                         str_trim(str_extract(x, "\\s[0-9]+$"))}))
                     diseases = diseases[!is.na(pmid)]
